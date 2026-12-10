@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the admissible vector is the single zero entry and its total is even. Positivity is implicit in n > c₁ ≥ c₂ for natural bounds.",
+      "clause": "degree-sequence-domain",
+      "conclusion": "The subtype ranges over the paper’s degree sequences. Section 1 allows c₁ and c₂ to be chosen as n−1 and 0 for the full carrier.",
+      "definitions": "Antitone on Fin n encodes the nonincreasing integer list. The indexwise inequalities give the integer interval [0,n−1] and Even expresses the parity of the sum.",
+      "dependencies": "The subtype uses Mathlib naturals, integers, finite index sums and Even. These are sufficient for the degree-sequence conditions in §1.",
+      "hypotheses": "The ambient carrier imposes positive length, the stated order and bounds, and even total degree. Graphicness is introduced separately when needed.",
+      "nonvacuity": "The all-zero vector belongs to the subtype at every positive length and is realized by the edgeless labeled graph.",
+      "quantifiers": "The dependent pair stores a single natural length n with each vector. The interval condition applies to every label in Fin n.",
+      "scope_and_credit": "This is the ambient domain of the original authors’ §1 definitions. A fixed degree sum or degree box is only needed for the separately stated simple-region question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An impossible prescription, including a negative degree, yields an empty subtype and zero realizations. The edgeless graph realizes the admissible zero vector.",
+      "clause": "labeled-realizations",
+      "conclusion": "Nonempty is precisely existence of a labeled graph with the prescribed coordinatewise degrees. Cardinalities therefore count labeled realizations.",
+      "definitions": "SimpleGraph on Fin n describes undirected loopless adjacency on fixed labels. Nat.card of the neighbors at i expresses its degree.",
+      "dependencies": "The graph subtype, adjacency relation, and Nat.card all come from Mathlib. The shift between label ranges is a bijection of finite vertex sets.",
+      "hypotheses": "The realization predicate accepts every integer prescription, including the unsorted perturbations. Graphicness of an ambient vector means its realization subtype is inhabited.",
+      "nonvacuity": "SimpleGraph on a finite label set has finitely many possibilities because its adjacency is a relation on finitely many pairs. Graphic vectors have positive realization count.",
+      "quantifiers": "For each integer prescription E of the given length, the subtype requires the degree equality at every label. Relabeling [n] to Fin n preserves the counting convention.",
+      "scope_and_credit": "The fixed-label interpretation agrees with Eq. (1) and the paper’s realization counts, including the specified vertex set in Lemma 5.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the pair sum is empty. When lowering gives an impossible degree prescription, its realization count contributes zero.",
+      "clause": "downward-ratio",
+      "conclusion": "The numerator sums the labeled realization counts of the prescriptions D − eᵢ − eⱼ. The denominator counts the labeled realizations of the unperturbed sequence.",
+      "definitions": "The lowering function subtracts one at each selected coordinate and preserves other entries. Taking the ratio in ℝ implements the cardinality quotient in Eq. (1).",
+      "dependencies": "Finite sums and natural cardinalities are cast into ℝ before division. This implements the real-valued comparison without truncating a rational ratio.",
+      "hypotheses": "The manuscript states the ratio for graphic D. Both uses in the target, in family stability and in the exception set, are guarded by graphicness.",
+      "nonvacuity": "Graphicness makes the denominator positive. For the two-vertex vector (1,1), the unique pair lowers it to (0,0), so the ratio is one.",
+      "quantifiers": "The double sum ranges over both finite labels and selects exactly i < j. Each unordered pair of distinct labels appears once.",
+      "scope_and_credit": "Equation (1) on p. 2 uses downward perturbations with i < j. The discussion of other perturbations and Appendix comparisons does not change this summation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a family with no graphic members, the condition holds with the zero polynomial. Finite graphic families can use a constant at least their maximum ratio.",
+      "clause": "family-p-stability",
+      "conclusion": "The inequality compares the downward ratio to q evaluated at length and includes equality. It is the condition directly following Eq. (1).",
+      "definitions": "Polynomial ℝ uses real coefficients and q.eval evaluates the polynomial at the real cast of the sequence length.",
+      "dependencies": "Family stability uses the earlier graph predicate and ratio together with Mathlib’s Polynomial evaluation on ℝ. It introduces no further graph assumptions.",
+      "hypotheses": "A bound is required on graphic elements of F. The paper explicitly allows nongraphic elements in a P-stable family.",
+      "nonvacuity": "The family of edgeless degree vectors across all positive lengths is an infinite P-stable family with a graphic member at every length and zero downward ratio.",
+      "quantifiers": "For each fixed F, the existential polynomial q is chosen before quantifying over every member D. The implication tests each graphic member.",
+      "scope_and_credit": "This clause formalizes the authors’ definition of P-stability on p. 2. The polynomial may depend on the family as allowed there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are successful bounds and are excluded from the failure set. For a fixed length only finitely many admissible degree sequences exist, consistent with counting distinct exceptions.",
+      "clause": "universal-polynomial",
+      "conclusion": "The target asserts the positive unrestricted clause of Conjecture 6.1. It requires one polynomial to work outside finitely many exceptions in every P-stable family.",
+      "definitions": "Set.Finite expresses finitely many sequences. In ℝ the strict inequality p(n) < ∂(D) selects exactly the failures of ∂(D) ≤ p(n).",
+      "dependencies": "The statement uses the frozen domain, ratio and P-stability definitions, plus Mathlib Polynomial ℝ and Set.Finite.",
+      "hypotheses": "F is any subset of the ambient degree sequences with family stability. Only graphic members of F occur in the exception set.",
+      "nonvacuity": "A failure of the proposition requires, for every proposed polynomial, a P-stable family with infinitely many graphic violations. Finite families alone impose no constraint on p.",
+      "quantifiers": "The existential p precedes the universal F and its P-stability hypothesis. The set whose finiteness is required is formed inside the scope of F.",
+      "scope_and_credit": "Erdős, Miklós and Soukup pose this clause on p. 19. Their simple-region restriction is a separate question. The fixed TrureTuring dossier records a later written refutation of the unrestricted clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention covers zero summands, the empty sum at length one and an empty violation set. A finite family or a family with no graphic members satisfies the finite-exception conclusion.",
+      "clause": "conventions-and-exceptions",
+      "conclusion": "A family-dependent finite exception set exists exactly when its graphic members violating the bound form a finite set, since they are the minimal such exceptions.",
+      "definitions": "The fixed-label realization subtype counts an impossible prescription as zero. The pair test i < j counts each distinct unordered pair once.",
+      "dependencies": "The checks rely on the exact finite sum and on Set.Finite for the displayed violation predicate. The source comparison requires no upstream proof dependency.",
+      "hypotheses": "Membership in an arbitrary family carries the degree-sequence constraints. Graphicness applies when comparing ratios and is not a condition on family membership.",
+      "nonvacuity": "The exceptions concern entire degree sequences. Families may have members at arbitrarily large lengths, so the finiteness obligation remains substantive.",
+      "quantifiers": "Graphicness guards the bound for every family member. Pair indices have a strict ordering and the finite violation set is specified separately for each F.",
+      "scope_and_credit": "These conventions follow the original Eq. (1), the p. 2 definition of P-stability and the final line of Conjecture 6.1 on p. 19.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9701af23968addc5e7d755d5f07ee6d2470c0d91c1dbc31d7792e513e954533",
+  "repository": "lean4human/L4H-20261210-091227-A2D4-erdos-miklos-soukup-p-stable-universal-polynomial",
+  "reviewer_operation": "site-review-yV6cQ32bBM6GrZ4OClo6nvaxNBE504Rhnt7cxtuQBpY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the §1 carrier, fixed-label graphic realizations, the distinct downward pairs of Eq. (1), its graphic denominator, and the family-specific bound in the definition of P-stability. The target then quantifies one polynomial before arbitrary P-stable families and gives exactly the finite graphic violation condition of the unrestricted clause of Conjecture 6.1. The parenthetical question about simple regions is an independently recorded source scope.",
+  "source_digest": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8",
+  "target_id": "proposition"
+}

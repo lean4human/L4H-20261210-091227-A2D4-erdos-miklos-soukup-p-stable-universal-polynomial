@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D=(d_1,\\ldots,d_n)$ be a nonincreasing sequence of integers in $[0,n-1]$ with even sum, where $n\\ge 1$.",
+      "id": "degree-sequence-domain",
+      "lean_fragment": "abbrev PStableDegreeSequence :=\n  {D : (Σ n : ℕ, Fin n → ℤ) //\n    0 < D.1 ∧ Antitone D.2 ∧\n    (∀ i, 0 ≤ D.2 i ∧ D.2 i < (D.1 : ℤ)) ∧\n    Even (∑ i : Fin D.1, D.2 i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer vector $E$ of length $n$, let $G(E)$ be the set of simple graphs on the fixed vertex set $[n]=\\{1,\\ldots,n\\}$ whose degree at label $i$ is $E_i$. Call $D$ graphic if $G(D)$ is nonempty.",
+      "id": "labeled-realizations",
+      "lean_fragment": "def pStableRealizations {n : ℕ} (D : Fin n → ℤ) : Type :=\n  {G : SimpleGraph (Fin n) // ∀ i,\n    (Nat.card {j : Fin n // G.Adj i j} : ℤ) = D i}\n\ndef pStableIsGraphic (D : PStableDegreeSequence) : Prop :=\n  Nonempty (pStableRealizations D.val.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For graphic $D$, set\n\n$$\n\\partial(D)=\\frac{\\sum_{1\\le i<j\\le n}|G(D-e_i-e_j)|}{|G(D)|},\n$$\n\nwhere $e_i$ is the $i$th unit vector.",
+      "id": "downward-ratio",
+      "lean_fragment": "def pStableLowerPair {n : ℕ} (D : Fin n → ℤ) (i j : Fin n) : Fin n → ℤ :=\n  fun k => D k - (if k = i ∨ k = j then 1 else 0)\n\n/-- The ratio in Eq. (1), used on graphic degree sequences. -/\nnoncomputable def pStableDownwardRatio (D : PStableDegreeSequence) : ℝ :=\n  let count : ℕ := ∑ i : Fin D.val.1, ∑ j : Fin D.val.1,\n    if i < j then Nat.card (pStableRealizations (pStableLowerPair D.val.2 i j))\n    else 0\n  (count : ℝ) / (Nat.card (pStableRealizations D.val.2) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family $\\mathcal F$ is P-stable if there exists a real polynomial $q_{\\mathcal F}$ with $\\partial(D)\\le q_{\\mathcal F}(|D|)$ for every graphic $D\\in\\mathcal F$.",
+      "id": "family-p-stability",
+      "lean_fragment": "def pStableFamily (F : Set PStableDegreeSequence) : Prop :=\n  ∃ q : Polynomial ℝ, ∀ D ∈ F, pStableIsGraphic D →\n    pStableDownwardRatio D ≤ q.eval (D.val.1 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single real polynomial $p_\\ast$ such that for every P-stable family $\\mathcal F$, the inequality $\\partial(D)\\le p_\\ast(|D|)$ holds for all but finitely many graphic $D\\in\\mathcal F$?",
+      "id": "universal-polynomial",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ p : Polynomial ℝ, ∀ F : Set PStableDegreeSequence, pStableFamily F →\n    Set.Finite {D : PStableDegreeSequence | D ∈ F ∧ pStableIsGraphic D ∧\n      p.eval (D.val.1 : ℝ) < pStableDownwardRatio D}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family may contain nongraphic sequences. The two labels in each summand are distinct, and each unordered pair is counted once. A degree prescription with no realization contributes zero. The finite set of exceptional graphic sequences may depend on $\\mathcal F$.",
+      "id": "conventions-and-exceptions",
+      "lean_fragment": "def pStableLowerPair {n : ℕ} (D : Fin n → ℤ) (i j : Fin n) : Fin n → ℤ :=\n  fun k => D k - (if k = i ∨ k = j then 1 else 0)\n\n/-- The ratio in Eq. (1), used on graphic degree sequences. -/\nnoncomputable def pStableDownwardRatio (D : PStableDegreeSequence) : ℝ :=\n  let count : ℕ := ∑ i : Fin D.val.1, ∑ j : Fin D.val.1,\n    if i < j then Nat.card (pStableRealizations (pStableLowerPair D.val.2 i j))\n    else 0\n  (count : ℝ) / (Nat.card (pStableRealizations D.val.2) : ℝ)\n\ndef pStableFamily (F : Set PStableDegreeSequence) : Prop :=\n  ∃ q : Polynomial ℝ, ∀ D ∈ F, pStableIsGraphic D →\n    pStableDownwardRatio D ≤ q.eval (D.val.1 : ℝ)\n\n/-- Conjecture 6.1 for arbitrary P-stable families. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : Polynomial ℝ, ∀ F : Set PStableDegreeSequence, pStableFamily F →\n    Set.Finite {D : PStableDegreeSequence | D ∈ F ∧ pStableIsGraphic D ∧\n      p.eval (D.val.1 : ℝ) < pStableDownwardRatio D}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2094b7e6f6b98bc961587081a8b38f5295009713",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the unrestricted clause using labeled simple graph counts and a finite set of graphic violations for each family. A proof or disproof settles that clause.",
+      "credit": "Péter L. Erdős, István Miklós and Lajos Soukup posed Conjecture 6.1 and supplied Lemma 5.9 and Theorem 6.2. The fixed TrureTuring dossier gives a written refutation of the unrestricted clause.",
+      "motivation": "P-stability bounds the ratio of perturbed graph counts by a polynomial that can depend on the family. A uniform eventual bound would limit that growth across all P-stable families.",
+      "statement": "Let $D=(d_1,\\ldots,d_n)$ be a nonincreasing sequence of integers in $[0,n-1]$ with even sum, where $n\\ge 1$. For an integer vector $E$ of length $n$, let $G(E)$ be the set of simple graphs on the fixed vertex set $[n]=\\{1,\\ldots,n\\}$ whose degree at label $i$ is $E_i$. Call $D$ graphic if $G(D)$ is nonempty. For graphic $D$, set\n\n$$\n\\partial(D)=\\frac{\\sum_{1\\le i<j\\le n}|G(D-e_i-e_j)|}{|G(D)|},\n$$\n\nwhere $e_i$ is the $i$th unit vector. A family $\\mathcal F$ is P-stable if there exists a real polynomial $q_{\\mathcal F}$ with $\\partial(D)\\le q_{\\mathcal F}(|D|)$ for every graphic $D\\in\\mathcal F$.\n\nDoes there exist a single real polynomial $p_\\ast$ such that for every P-stable family $\\mathcal F$, the inequality $\\partial(D)\\le p_\\ast(|D|)$ holds for all but finitely many graphic $D\\in\\mathcal F$?",
+      "title": "Erdős–Miklós–Soukup Conjecture 6.1 on a universal polynomial for arbitrary P-stable families"
+    },
+    "zh": {
+      "contribution": "形式化使用有标号简单图的实现数，要求每个 P-稳定族的可图违例集合有限。证明或否证这个命题即可回答猜想关于任意族的主句。",
+      "credit": "Péter L. Erdős、István Miklós 和 Lajos Soukup 提出猜想 6.1，并给出引理 5.9 和定理 6.2。固定版本的 TrureTuring 档案给出了任意族主句的书面否证。",
+      "motivation": "P-稳定性允许用于约束扰动图计数比的多项式随度序列族改变。统一的最终上界将约束所有 P-稳定族中这一比值的增长。",
+      "statement": "设 $D=(d_1,\\ldots,d_n)$ 是一个非递增的整数序列，其中 $n\\ge 1$，各项均在 $[0,n-1]$ 内，且各项之和为偶数。对任意长度为 $n$ 的整数向量 $E$，令 $G(E)$ 为固定顶点集 $[n]=\\{1,\\ldots,n\\}$ 上所有满足顶点 $i$ 的度等于 $E_i$ 的简单图所成的集合。若 $G(D)$ 非空，就称 $D$ 可图。对可图的 $D$，定义\n\n$$\n\\partial(D)=\\frac{\\sum_{1\\le i<j\\le n}|G(D-e_i-e_j)|}{|G(D)|},\n$$\n\n其中 $e_i$ 为第 $i$ 个单位向量。若存在实系数多项式 $q_{\\mathcal F}$，使每个可图的 $D\\in\\mathcal F$ 都满足 $\\partial(D)\\le q_{\\mathcal F}(|D|)$，就称族 $\\mathcal F$ 是 P-稳定的。\n\n是否存在一个统一的实系数多项式 $p_\\ast$，使得对每个 P-稳定族 $\\mathcal F$，除有限多个可图的 $D\\in\\mathcal F$ 外，都有 $\\partial(D)\\le p_\\ast(|D|)$？",
+      "title": "Erdős–Miklós–Soukup 猜想 6.1（任意 P-稳定族的通用多项式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091227-A2D4-erdos-miklos-soukup-p-stable-universal-polynomial",
+  "review_scope": {
+    "boundary_cases": "Length one allows the single degree zero and has no pair term. Impossible prescriptions contribute zero. Equality satisfies the bound, and the finite failure set can be empty.",
+    "correspondence": {
+      "conclusion": "There exists one real polynomial evaluated at sequence length such that each P-stable family has finitely many graphic members where the ratio strictly exceeds it.",
+      "correspondence": "The sum over i < j lowers two distinct coordinates and uses the original count of labeled graphs as denominator. Quantifier order and the finite failure set encode the eventual bound for every P-stable family.",
+      "definitions": "The nonincreasing bounded even-sum vectors come from §1 p. 1. The labeled downward ratio and family stability follow Eq. (1) and the definition on p. 2.",
+      "hypotheses": "The set F may include nongraphic sequences. Its family-specific polynomial bounds the ratio on every graphic member. No fixed-box condition is imposed.",
+      "reviewer": "site-review-yV6cQ32bBM6GrZ4OClo6nvaxNBE504Rhnt7cxtuQBpY",
+      "scope": "This is the unrestricted family clause as posed by Erdős, Miklós and Soukup. The parenthetical simple-region restriction has its own scope and the dossier addresses the unrestricted clause in writing.",
+      "source_statement": "arXiv:2405.12013v2, §6, p. 19, Conjecture 6.1 asks for one polynomial bounding the downward ratio on all but finitely many graphic degree sequences in each P-stable family."
+    },
+    "dependencies": "The frozen target imports Mathlib. It uses finite graph and neighbor cardinalities, real division, evaluation of real polynomials and set finiteness.",
+    "domains": "Lengths are positive natural numbers. Prescriptions are integer vectors on Fin n, with sequence bounds and parity for family members. Counts refer to simple graphs on those fixed labels and bounds are real polynomials.",
+    "nonvacuity": "Every positive length admits the edgeless graphic sequence, and their infinite family is P-stable. For any graphic input the realization count in the denominator is positive.",
+    "preparer": "site-publication-2094b7e6f6b98bc961587081a8b38f5295009713",
+    "reviewer": "site-review-yV6cQ32bBM6GrZ4OClo6nvaxNBE504Rhnt7cxtuQBpY",
+    "source_sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8",
+    "target_digest": "f8d402e5572eebe9f643be3403fe0e86fb49eebd1b457cfc27f448d92f7713fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Péter L. Erdős",
+      "István Miklós",
+      "Lajos Soukup"
+    ],
+    "locator": "arXiv:2405.12013v2, §6, Conjecture 6.1, unrestricted family clause, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "Erdős, Miklós, and Soukup posed the conjecture and developed the half-graph count and perturbation comparisons in Lemma 5.9 and Theorem 6.2. The cited TrureTuring dossier gives a written refutation of the unrestricted clause by constructing P-stable counterfamilies of arbitrarily large lengths.",
+    "revision": "2094b7e6f6b98bc961587081a8b38f5295009713",
+    "sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8"
+  },
+  "source_digest": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8",
+  "sources": {
+    "README.md": {
+      "sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A positive length and a nonincreasing degree vector with even sum. -/\nabbrev PStableDegreeSequence :=\n  {D : (Σ n : ℕ, Fin n → ℤ) //\n    0 < D.1 ∧ Antitone D.2 ∧\n    (∀ i, 0 ≤ D.2 i ∧ D.2 i < (D.1 : ℤ)) ∧\n    Even (∑ i : Fin D.1, D.2 i)}\n\n/-- Labeled simple graphs with the prescribed degree at each vertex. -/\ndef pStableRealizations {n : ℕ} (D : Fin n → ℤ) : Type :=\n  {G : SimpleGraph (Fin n) // ∀ i,\n    (Nat.card {j : Fin n // G.Adj i j} : ℤ) = D i}\n\ndef pStableIsGraphic (D : PStableDegreeSequence) : Prop :=\n  Nonempty (pStableRealizations D.val.2)\n\n/-- Lower the two coordinates indexed by a distinct pair of labels. -/\ndef pStableLowerPair {n : ℕ} (D : Fin n → ℤ) (i j : Fin n) : Fin n → ℤ :=\n  fun k => D k - (if k = i ∨ k = j then 1 else 0)\n\n/-- The ratio in Eq. (1), used on graphic degree sequences. -/\nnoncomputable def pStableDownwardRatio (D : PStableDegreeSequence) : ℝ :=\n  let count : ℕ := ∑ i : Fin D.val.1, ∑ j : Fin D.val.1,\n    if i < j then Nat.card (pStableRealizations (pStableLowerPair D.val.2 i j))\n    else 0\n  (count : ℝ) / (Nat.card (pStableRealizations D.val.2) : ℝ)\n\ndef pStableFamily (F : Set PStableDegreeSequence) : Prop :=\n  ∃ q : Polynomial ℝ, ∀ D ∈ F, pStableIsGraphic D →\n    pStableDownwardRatio D ≤ q.eval (D.val.1 : ℝ)\n\n/-- Conjecture 6.1 for arbitrary P-stable families. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : Polynomial ℝ, ∀ F : Set PStableDegreeSequence, pStableFamily F →\n    Set.Finite {D : PStableDegreeSequence | D ∈ F ∧ pStableIsGraphic D ∧\n      p.eval (D.val.1 : ℝ) < pStableDownwardRatio D}\n",
+    "state": "preparing",
+    "target_digest": "f8d402e5572eebe9f643be3403fe0e86fb49eebd1b457cfc27f448d92f7713fd"
+  },
+  "target_id": "proposition"
+}
