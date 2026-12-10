@@ -24,6 +24,30 @@
           "value": "若通用多项式存在，它将统一约束各度序列族中用来定义 P-稳定性的扰动比值的增长。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one allows the single degree zero and has no pair term. Impossible prescriptions contribute zero. Equality satisfies the bound, and the finite failure set can be empty.",
+        "correspondence": {
+          "conclusion": "There exists one real polynomial evaluated at sequence length such that each P-stable family has finitely many graphic members where the ratio strictly exceeds it.",
+          "correspondence": "The sum over i < j lowers two distinct coordinates and uses the original count of labeled graphs as denominator. Quantifier order and the finite failure set encode the eventual bound for every P-stable family.",
+          "definitions": "The nonincreasing bounded even-sum vectors come from §1 p. 1. The labeled downward ratio and family stability follow Eq. (1) and the definition on p. 2.",
+          "hypotheses": "The set F may include nongraphic sequences. Its family-specific polynomial bounds the ratio on every graphic member. No fixed-box condition is imposed.",
+          "reviewer": "site-review-yV6cQ32bBM6GrZ4OClo6nvaxNBE504Rhnt7cxtuQBpY",
+          "scope": "This is the unrestricted family clause as posed by Erdős, Miklós and Soukup. The parenthetical simple-region restriction has its own scope and the dossier addresses the unrestricted clause in writing.",
+          "source_statement": "arXiv:2405.12013v2, §6, p. 19, Conjecture 6.1 asks for one polynomial bounding the downward ratio on all but finitely many graphic degree sequences in each P-stable family."
+        },
+        "dependencies": "The frozen target imports Mathlib. It uses finite graph and neighbor cardinalities, real division, evaluation of real polynomials and set finiteness.",
+        "domains": "Lengths are positive natural numbers. Prescriptions are integer vectors on Fin n, with sequence bounds and parity for family members. Counts refer to simple graphs on those fixed labels and bounds are real polynomials.",
+        "evidence": {
+          "audit_sha256": "76e8f5b0644b57ba4666f141c465b4dcc397531099d0cc7a068f8676ceaebccd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9701af23968addc5e7d755d5f07ee6d2470c0d91c1dbc31d7792e513e954533"
+        },
+        "nonvacuity": "Every positive length admits the edgeless graphic sequence, and their infinite family is P-stable. For any graphic input the realization count in the denominator is positive.",
+        "preparer": "site-publication-2094b7e6f6b98bc961587081a8b38f5295009713",
+        "reviewer": "site-review-yV6cQ32bBM6GrZ4OClo6nvaxNBE504Rhnt7cxtuQBpY",
+        "source_sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8",
+        "target_digest": "f8d402e5572eebe9f643be3403fe0e86fb49eebd1b457cfc27f448d92f7713fd"
+      },
       "source": {
         "authors": [
           "Péter L. Erdős",
@@ -36,7 +60,7 @@
         "revision": "2094b7e6f6b98bc961587081a8b38f5295009713",
         "sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8d402e5572eebe9f643be3403fe0e86fb49eebd1b457cfc27f448d92f7713fd"
     }
   }
