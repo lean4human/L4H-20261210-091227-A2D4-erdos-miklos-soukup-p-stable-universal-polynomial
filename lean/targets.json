@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091227-A2D4-erdos-miklos-soukup-p-stable-universal-polynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D=(d_1,\\ldots,d_n)$ be a nonincreasing sequence of integers in $[0,n-1]$ with even sum, where $n\\ge 1$. For an integer vector $E$ of length $n$, let $G(E)$ be the set of simple graphs on the fixed vertex set $[n]=\\{1,\\ldots,n\\}$ whose degree at label $i$ is $E_i$. Call $D$ graphic if $G(D)$ is nonempty. For graphic $D$, set\n\n$$\n\\partial(D)=\\frac{\\sum_{1\\le i<j\\le n}|G(D-e_i-e_j)|}{|G(D)|},\n$$\n\nwhere $e_i$ is the $i$th unit vector. A family $\\mathcal F$ is P-stable if there exists a real polynomial $q_{\\mathcal F}$ with $\\partial(D)\\le q_{\\mathcal F}(|D|)$ for every graphic $D\\in\\mathcal F$.\n\nDoes there exist a single real polynomial $p_\\ast$ such that for every P-stable family $\\mathcal F$, the inequality $\\partial(D)\\le p_\\ast(|D|)$ holds for all but finitely many graphic $D\\in\\mathcal F$?",
+          "title": "Erdős–Miklós–Soukup Conjecture 6.1 on a universal polynomial for arbitrary P-stable families",
+          "value": "A universal polynomial would bound the growth of the ratio used in P-stability uniformly across families of degree sequences."
+        },
+        "zh": {
+          "statement": "设 $D=(d_1,\\ldots,d_n)$ 是一个非递增的整数序列，其中 $n\\ge 1$，各项均在 $[0,n-1]$ 内，且各项之和为偶数。对任意长度为 $n$ 的整数向量 $E$，令 $G(E)$ 为固定顶点集 $[n]=\\{1,\\ldots,n\\}$ 上所有满足顶点 $i$ 的度等于 $E_i$ 的简单图所成的集合。若 $G(D)$ 非空，就称 $D$ 可图。对可图的 $D$，定义\n\n$$\n\\partial(D)=\\frac{\\sum_{1\\le i<j\\le n}|G(D-e_i-e_j)|}{|G(D)|},\n$$\n\n其中 $e_i$ 为第 $i$ 个单位向量。若存在实系数多项式 $q_{\\mathcal F}$，使每个可图的 $D\\in\\mathcal F$ 都满足 $\\partial(D)\\le q_{\\mathcal F}(|D|)$，就称族 $\\mathcal F$ 是 P-稳定的。\n\n是否存在一个统一的实系数多项式 $p_\\ast$，使得对每个 P-稳定族 $\\mathcal F$，除有限多个可图的 $D\\in\\mathcal F$ 外，都有 $\\partial(D)\\le p_\\ast(|D|)$？",
+          "title": "Erdős–Miklós–Soukup 猜想 6.1（任意 P-稳定族的通用多项式）",
+          "value": "若通用多项式存在，它将统一约束各度序列族中用来定义 P-稳定性的扰动比值的增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Péter L. Erdős",
+          "István Miklós",
+          "Lajos Soukup"
+        ],
+        "locator": "arXiv:2405.12013v2, §6, Conjecture 6.1, unrestricted family clause, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Miklós, and Soukup posed the conjecture and developed the half-graph count and perturbation comparisons in Lemma 5.9 and Theorem 6.2. The cited TrureTuring dossier gives a written refutation of the unrestricted clause by constructing P-stable counterfamilies of arbitrarily large lengths.",
+        "revision": "2094b7e6f6b98bc961587081a8b38f5295009713",
+        "sha256": "c0a2e88bc1c6e4f06af349e13e0cc0af8994a25c8afee19fc1a7971a463d6aa8"
+      },
+      "state": "preparing",
+      "target_digest": "f8d402e5572eebe9f643be3403fe0e86fb49eebd1b457cfc27f448d92f7713fd"
+    }
+  }
 }
